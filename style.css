@@ -1,0 +1,475 @@
+/* Paper and Pencil Drawing Style for Hangman */
+
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Indie+Flower&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --paper-color: #f5f5dc;
+    --paper-shadow: #d4d4b8;
+    --pencil-dark: #2c2c2c;
+    --pencil-gray: #666;
+    --pencil-light: #999;
+    --accent-color: #8b4513;
+    --success-color: #228b22;
+    --danger-color: #8b0000;
+    --hint-color: #4169e1;
+}
+
+body {
+    font-family: 'Patrick Hand', 'Indie Flower', cursive;
+    background: linear-gradient(135deg, #e8e4d9 0%, #d4cfc0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.paper {
+    background: var(--paper-color);
+    width: 100%;
+    max-width: 700px;
+    min-height: 90vh;
+    padding: 40px 30px;
+    position: relative;
+    box-shadow: 
+        0 1px 1px rgba(0,0,0,0.15),
+        0 10px 0 -5px #eee,
+        0 10px 1px -4px rgba(0,0,0,0.15),
+        0 20px 0 -10px #eee,
+        0 20px 1px -9px rgba(0,0,0,0.15),
+        5px 5px 15px rgba(0,0,0,0.2);
+    border-radius: 2px;
+}
+
+/* Paper holes */
+.paper-holes {
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 40px 0;
+}
+
+.hole {
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 50%;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--pencil-light);
+    padding-bottom: 15px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: var(--pencil-dark);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--pencil-gray);
+    margin-top: 5px;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Category Section */
+.category-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.category-section label {
+    font-size: 1.3rem;
+    color: var(--pencil-dark);
+}
+
+select {
+    font-family: inherit;
+    font-size: 1.1rem;
+    padding: 8px 15px;
+    border: 2px solid var(--pencil-gray);
+    border-radius: 5px;
+    background: white;
+    color: var(--pencil-dark);
+    cursor: pointer;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--accent-color);
+}
+
+/* Buttons */
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.btn-new-game {
+    background: var(--accent-color);
+    color: white;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-new-game:hover {
+    background: #6b3410;
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+}
+
+.btn-new-game:active {
+    transform: translateY(0);
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Hangman SVG */
+.hangman-container {
+    margin: 10px 0;
+}
+
+#hangman-svg {
+    filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.2));
+}
+
+.gallows {
+    stroke: var(--pencil-dark);
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+}
+
+.body-part {
+    stroke: var(--pencil-dark);
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+    transition: opacity 0.3s ease;
+}
+
+.body-part.hidden {
+    opacity: 0;
+}
+
+/* Lives Section */
+.lives-section {
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lives-label {
+    color: var(--pencil-dark);
+}
+
+#lives-count {
+    font-weight: bold;
+    color: var(--danger-color);
+    font-size: 1.6rem;
+}
+
+.hearts {
+    letter-spacing: 2px;
+}
+
+/* Word Display */
+.word-section {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.word-display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.letter-box {
+    width: 45px;
+    height: 55px;
+    border-bottom: 3px solid var(--pencil-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: var(--pencil-dark);
+    text-transform: uppercase;
+}
+
+.letter-box.space {
+    border-bottom: none;
+    width: 20px;
+}
+
+.category-display {
+    font-size: 1.1rem;
+    color: var(--pencil-gray);
+    font-style: italic;
+}
+
+/* Hint Section */
+.hint-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-hint {
+    background: var(--hint-color);
+    color: white;
+    padding: 8px 16px;
+    font-size: 1rem;
+    border-radius: 5px;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-hint:hover:not(:disabled) {
+    background: #3050b0;
+    transform: translateY(-2px);
+}
+
+.btn-hint:disabled {
+    background: var(--pencil-light);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.hint-text {
+    font-size: 1.1rem;
+    color: var(--hint-color);
+    font-style: italic;
+    max-width: 300px;
+}
+
+/* Keyboard */
+.keyboard-section {
+    width: 100%;
+    max-width: 550px;
+}
+
+.keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.key {
+    width: 40px;
+    height: 45px;
+    background: white;
+    border: 2px solid var(--pencil-gray);
+    border-radius: 5px;
+    font-size: 1.3rem;
+    font-family: inherit;
+    color: var(--pencil-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+    transition: all 0.15s ease;
+}
+
+.key:hover:not(.used) {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+}
+
+.key:active:not(.used) {
+    transform: translateY(0);
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+}
+
+.key.used {
+    background: var(--paper-shadow);
+    border-color: var(--pencil-light);
+    color: var(--pencil-light);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.key.used.correct {
+    background: #90ee90;
+    border-color: var(--success-color);
+    color: var(--success-color);
+}
+
+.key.used.wrong {
+    background: #ffb6c1;
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+}
+
+/* Game Status Overlay */
+.game-status {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.game-status.hidden {
+    display: none;
+}
+
+.status-content {
+    background: var(--paper-color);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 90%;
+    border: 3px solid var(--pencil-dark);
+}
+
+.status-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.status-content.win h2 {
+    color: var(--success-color);
+}
+
+.status-content.lose h2 {
+    color: var(--danger-color);
+}
+
+.status-content p {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--pencil-dark);
+}
+
+#correct-word {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin: 15px 0;
+}
+
+.btn-play-again {
+    background: var(--success-color);
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    margin-top: 15px;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-play-again:hover {
+    background: #1a6b1a;
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--pencil-light);
+}
+
+footer p {
+    color: var(--pencil-gray);
+    font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .paper {
+        padding: 30px 20px;
+        padding-left: 35px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .key {
+        width: 32px;
+        height: 38px;
+        font-size: 1.1rem;
+    }
+    
+    .letter-box {
+        width: 35px;
+        height: 45px;
+        font-size: 1.6rem;
+    }
+    
+    #hangman-svg {
+        width: 160px;
+        height: 200px;
+    }
+}
+
+/* Pencil sketch effect for lines */
+.gallows, .body-part {
+    filter: url(#pencil-texture);
+}
+
+/* Add subtle paper texture */
+.paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.02) 2px,
+            rgba(0,0,0,0.02) 4px
+        );
+    pointer-events: none;
+}

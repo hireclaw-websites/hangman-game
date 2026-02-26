@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman - Classic Word Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="paper">
+        <div class="paper-holes">
+            <div class="hole"></div>
+            <div class="hole"></div>
+            <div class="hole"></div>
+        </div>
+        
+        <header>
+            <h1>Hangman</h1>
+            <p class="subtitle">Guess the word before it's too late!</p>
+        </header>
+
+        <div class="game-container">
+            <!-- Category Selection -->
+            <div class="category-section">
+                <label for="category">Category:</label>
+                <select id="category">
+                    <option value="animals">Animals</option>
+                    <option value="countries">Countries</option>
+                    <option value="movies">Movies</option>
+                    <option value="food">Food</option>
+                    <option value="random">Random</option>
+                </select>
+                <button id="new-game-btn" class="btn-new-game">New Game</button>
+            </div>
+
+            <!-- Hangman Drawing -->
+            <div class="hangman-container">
+                <svg id="hangman-svg" viewBox="0 0 200 250" width="200" height="250">
+                    <!-- Gallows -->
+                    <line x1="20" y1="230" x2="100" y2="230" class="gallows" />
+                    <line x1="60" y1="230" x2="60" y2="20" class="gallows" />
+                    <line x1="60" y1="20" x2="140" y2="20" class="gallows" />
+                    <line x1="140" y1="20" x2="140" y2="50" class="gallows" />
+                    
+                    <!-- Head -->
+                    <circle id="head" cx="140" cy="70" r="20" class="body-part hidden" />
+                    
+                    <!-- Body -->
+                    <line id="body" x1="140" y1="90" x2="140" y2="160" class="body-part hidden" />
+                    
+                    <!-- Left Arm -->
+                    <line id="left-arm" x1="140" y1="110" x2="110" y2="130" class="body-part hidden" />
+                    
+                    <!-- Right Arm -->
+                    <line id="right-arm" x1="140" y1="110" x2="170" y2="130" class="body-part hidden" />
+                    
+                    <!-- Left Leg -->
+                    <line id="left-leg" x1="140" y1="160" x2="110" y2="190" class="body-part hidden" />
+                    
+                    <!-- Right Leg -->
+                    <line id="right-leg" x1="140" y1="160" x2="170" y2="190" class="body-part hidden" />
+                </svg>
+            </div>
+
+            <!-- Lives Display -->
+            <div class="lives-section">
+                <span class="lives-label">Lives:</span>
+                <span id="lives-count">6</span>
+                <span class="hearts" id="hearts">❤️❤️❤️❤️❤️❤️</span>
+            </div>
+
+            <!-- Word Display -->
+            <div class="word-section">
+                <div id="word-display" class="word-display"></div>
+                <p id="category-display" class="category-display"></p>
+            </div>
+
+            <!-- Hint Button -->
+            <div class="hint-section">
+                <button id="hint-btn" class="btn-hint">💡 Hint</button>
+                <span id="hint-text" class="hint-text"></span>
+            </div>
+
+            <!-- Virtual Keyboard -->
+            <div class="keyboard-section">
+                <div id="keyboard" class="keyboard"></div>
+            </div>
+
+            <!-- Game Status -->
+            <div id="game-status" class="game-status hidden">
+                <div class="status-content">
+                    <h2 id="status-title"></h2>
+                    <p id="status-message"></p>
+                    <p id="correct-word"></p>
+                    <button id="play-again-btn" class="btn-play-again">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Type letters or click the keyboard to play</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
